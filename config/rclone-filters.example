@@ -1,0 +1,8 @@
+# Escludi cartelle specifiche inserendole PRIMA di "+ **"
+# Le regole sono valutate in ordine.
+# Esempio:
+# - CartellaPesante/**
+# - MacchineVirtuali/**
+
+# Includi tutto il resto della Scrivania
++ **
