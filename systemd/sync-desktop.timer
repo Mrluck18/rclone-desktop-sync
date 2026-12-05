@@ -1,0 +1,9 @@
+[Unit]
+Description=Timer per la sincronizzazione della Scrivania
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

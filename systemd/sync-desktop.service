@@ -1,0 +1,6 @@
+[Unit]
+Description=Sincronizzazione bidirezionale Scrivania con Google Drive
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sync-desktop.sh
