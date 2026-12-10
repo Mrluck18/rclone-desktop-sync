@@ -53,6 +53,15 @@ else
     echo "[OK] File filtri esistente preservato in $FILTER_FILE"
 fi
 
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/rclone-desktop-sync"
+mkdir -p "$CONFIG_DIR"
+if [ ! -f "$CONFIG_DIR/config" ]; then
+    install -m 644 "$REPO_DIR/config/sync-desktop.conf.example" "$CONFIG_DIR/config"
+    echo "[OK] Creato file di configurazione in $CONFIG_DIR/config"
+else
+    echo "[OK] Configurazione esistente preservata in $CONFIG_DIR/config"
+fi
+
 systemctl --user daemon-reload
 systemctl --user enable --now sync-desktop.timer
 

@@ -1,0 +1,13 @@
+# Copiato in ~/.config/rclone-desktop-sync/config dall'installer.
+
+# Remote rclone di destinazione
+REMOTE_DIR="gdrive:Scrivania"
+
+# Percentuale massima di file cancellabili in un ciclo: oltre, bisync si ferma
+MAX_DELETE=25
+
+# Notifiche desktop sugli errori (1 = attive, 0 = disattivate)
+NOTIFY=1
+
+# Secondi minimi tra due notifiche di errore
+NOTIFY_INTERVAL=3600
