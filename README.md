@@ -65,3 +65,22 @@ Log in tempo reale:
 ```bash
 tail -f ~/.rclone_sync.log
 ```
+
+## 5. Configurazione
+
+Le impostazioni si trovano in `~/.config/rclone-desktop-sync/config` (creato dall'installer, mai sovrascritto):
+
+| Variabile | Significato | Predefinito |
+|---|---|---|
+| `REMOTE_DIR` | Remote rclone di destinazione | `gdrive:Scrivania` |
+| `MAX_DELETE` | Percentuale massima di file cancellabili per ciclo | `25` |
+| `NOTIFY` | Notifiche desktop sugli errori | `1` |
+| `NOTIFY_INTERVAL` | Secondi minimi tra due notifiche | `3600` |
+
+## 6. Limitazioni note
+
+- `bisync` è una funzione delicata di rclone: dopo uno stato incoerente può servire un `--resync` manuale.
+- Se due computer modificano lo stesso file tra due cicli, rclone risolve il conflitto in modo che potresti non aspettarti. Evita di lavorare sugli stessi file da due PC in contemporanea.
+- Le cancellazioni si propagano. La soglia `MAX_DELETE` ferma il ciclo se viene cancellata una quota anomala di file, ma non sostituisce l'attenzione.
+- Il controllo di rete verifica solo la risoluzione DNS.
+- **Questo non è un backup.** Una sincronizzazione bidirezionale replica anche gli errori. Mantieni una copia separata dei dati importanti.
